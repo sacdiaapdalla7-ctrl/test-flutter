@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "237646569712",
+    "project_id": "glowbeauty-9a912",
+    "storage_bucket": "glowbeauty-9a912.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:237646569712:android:c48a7e8c80890380c9a235",
+        "android_client_info": {
+          "package_name": "com.example.finalexam"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCZUw4-WRmGgFkfk6ijCvhUxlhq0_atvkM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

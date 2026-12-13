@@ -1,0 +1,25 @@
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "glowbeauty-9a912",
+          "appId": "1:237646569712:android:c48a7e8c80890380c9a235",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "glowbeauty-9a912",
+          "configurations": {
+            "android": "1:237646569712:android:c48a7e8c80890380c9a235",
+            "web": "1:237646569712:web:ebea91be7ffc8275c9a235"
+          }
+        }
+      }
+    }
+  },
+  "firestore": {
+    "rules": "firestore.rules"
+  }
+}

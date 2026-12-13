@@ -1,0 +1,62 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function hasSalonRole() {
+      return signedIn()
+        && get(/databases/$(database)/documents/userProfiles/$(request.auth.uid)).data.role in ['staff', 'admin'];
+    }
+
+    match /userProfiles/{userId} {
+      allow get: if request.auth != null && request.auth.uid == userId;
+      allow list: if false;
+
+      // Public sign-up may create customer profiles only.
+      allow create: if request.auth != null
+        && request.auth.uid == userId
+        && request.resource.data.keys().hasOnly([
+          'uid', 'name', 'email', 'role', 'createdAt'
+        ])
+        && request.resource.data.keys().hasAll([
+          'uid', 'name', 'email', 'role', 'createdAt'
+        ])
+        && request.resource.data.uid == userId
+        && request.resource.data.name is string
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.role == 'customer';
+
+      // Role changes must be made by a trusted project administrator.
+      allow update, delete: if false;
+    }
+
+    match /services/{serviceId} {
+      allow read: if true;
+      allow create, update, delete: if hasSalonRole();
+    }
+
+    match /bookings/{bookingId} {
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly([
+          'userId', 'customer', 'customerEmail', 'service', 'date', 'time', 'status', 'createdAt'
+        ])
+        && request.resource.data.keys().hasAll([
+          'userId', 'customer', 'customerEmail', 'service', 'date', 'time', 'status', 'createdAt'
+        ])
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.customerEmail == request.auth.token.email
+        && request.resource.data.status == 'Confirmed';
+
+      allow read: if signedIn()
+        && (resource.data.userId == request.auth.uid || hasSalonRole());
+
+      allow update: if hasSalonRole()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+        && request.resource.data.status in ['Confirmed', 'In progress', 'Completed', 'Cancelled'];
+
+      allow delete: if hasSalonRole();
+    }
+  }
+}
